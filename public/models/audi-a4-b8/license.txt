@@ -1,0 +1,11 @@
+Model Information:
+* title:	Audi A4 B8
+* source:	https://sketchfab.com/3d-models/audi-a4-b8-70f0688e077b4933a740150e9d946642
+* author:	🇷🇴シRuletăシ🇷🇴 (https://sketchfab.com/romanian_guy_0069)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Audi A4 B8" (https://sketchfab.com/3d-models/audi-a4-b8-70f0688e077b4933a740150e9d946642) by 🇷🇴シRuletăシ🇷🇴 (https://sketchfab.com/romanian_guy_0069) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

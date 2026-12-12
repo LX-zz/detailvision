@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: detailvision
+      POSTGRES_USER: detailvision
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-detailvision_local_password}
+    volumes:
+      - detailvision_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U detailvision -d detailvision"]
+      interval: 5s
+      retries: 15
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://detailvision:${POSTGRES_PASSWORD:-detailvision_local_password}@db:5432/detailvision
+      JWT_SECRET: ${JWT_SECRET:-detailvision-local-dev-only-change-before-publishing}
+      DEMO_SEED: ${DEMO_SEED:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo2026!}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin2026!}
+      APP_ENV: ${APP_ENV:-development}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-demo}
+      YOOKASSA_SHOP_ID: ${YOOKASSA_SHOP_ID:-}
+      YOOKASSA_SECRET_KEY: ${YOOKASSA_SECRET_KEY:-}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:5173}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  detailvision_pgdata:

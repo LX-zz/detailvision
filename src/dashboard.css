@@ -1,0 +1,124 @@
+/* DetailVision v0.6 — account / bookings / admin / analytics */
+.dv-page{min-height:100vh;background:#0c0e12;color:#edeae4;font-family:Manrope,Arial,sans-serif;--panel:rgba(25,28,33,.88);--muted:#a6a6a5;--border:rgba(232,224,212,.13);--cream:#e9dfd0}
+.dv-page *{box-sizing:border-box}
+.dv-page button,.dv-page select,.dv-page input,.dv-page textarea{font:inherit}
+.dv-header{height:92px;padding:0 clamp(20px,5vw,86px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(15,17,21,.76);backdrop-filter:blur(16px);gap:20px}
+.dv-logo{display:flex;align-items:center;gap:14px;background:none;color:#f6f1e9;border:0;text-align:left;padding:0}
+.dv-logo>b{font-size:33px;letter-spacing:-.11em;font-weight:650}
+.dv-logo>span{display:flex;flex-direction:column;font-size:12px;letter-spacing:.07em;font-weight:700;gap:5px}
+.dv-logo small{font:10px 'IBM Plex Mono',monospace;font-weight:400;color:#96938d;letter-spacing:.09em}
+.dv-topnav{display:flex;align-items:center;gap:24px;color:#a6a5a2;font-size:13px}
+.dv-topnav button{padding:10px 0;color:#d9d5cd;background:none;border:0}
+.dv-topnav button:hover,.dv-textlink:hover{color:white}
+.dv-outline,.dv-secondary{border:1px solid rgba(220,215,203,.35);background:transparent;color:#e9e3d8;padding:12px 20px;border-radius:4px;font-size:13px;font-weight:600;transition:background .2s}
+.dv-outline:hover,.dv-secondary:hover{background:rgba(255,255,255,.1)}
+.dv-auth{max-width:1390px;min-height:calc(100vh - 190px);margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;padding:clamp(35px,5vw,80px)}
+.dv-auth-image{background:radial-gradient(ellipse at 60% 40%,#353b43 0%,#1d2229 42%,#0e1116 100%);border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden;padding:clamp(30px,5vw,70px);display:flex;flex-direction:column;justify-content:flex-end;min-height:590px}
+.dv-auth-image::before{content:'';position:absolute;inset:auto -12% 23% auto;width:65%;height:44%;border:1px solid rgba(238,237,221,.19);border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 90px rgba(232,229,210,.08)}
+.dv-auth-image h1{font-size:clamp(45px,5vw,83px);letter-spacing:-.08em;line-height:1.06;font-weight:550;margin:30px 0}
+.dv-auth-image h1 em{color:#999fa2;font-style:normal}
+.dv-auth-image>p{max-width:350px;color:#b8b8b8;font-size:15px;line-height:1.8}
+.dv-kicker{font:11px 'IBM Plex Mono',monospace;color:#bdb2a4;letter-spacing:.13em;text-transform:uppercase}
+.dv-panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.14)}
+.dv-auth-form{padding:clamp(28px,4vw,55px);display:flex;flex-direction:column;align-self:center;gap:20px}
+.dv-auth-form h2,.dv-section h2{font-size:clamp(24px,2.4vw,35px);font-weight:550;letter-spacing:-.055em;margin:4px 0 15px}
+.dv-page label{display:flex;flex-direction:column;gap:10px;color:#b8b8b3;font-size:13px;font-weight:600}
+.dv-page input:not([type=color]),.dv-page textarea,.dv-page select{background:#171a1f;color:#f0ede7;border:1px solid rgba(225,219,207,.23);border-radius:4px;padding:15px 16px;min-height:48px;outline:none;width:100%;transition:border-color .2s}
+.dv-page input:focus,.dv-page select:focus,.dv-page textarea:focus{border-color:#d6cab7}
+.dv-page input[type=color]{height:52px;padding:7px;background:#171a1f;border:1px solid var(--border);width:100%;cursor:pointer}
+.dv-page .dv-primary{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#dfd7c9;color:#131619;border:1px solid #dfd7c9;border-radius:4px;padding:17px 20px;font-size:14px;font-weight:750;transition:background .2s}
+.dv-primary:hover{background:white!important}.dv-page button:disabled{opacity:.55;cursor:not-allowed}
+.dv-textlink{background:none;border:0;color:#b5aea2;text-align:left;align-self:flex-start;padding:4px 0;font-size:13px}
+.dv-demo-accounts{border-top:1px solid var(--border);margin-top:5px;padding-top:22px;display:grid;gap:10px}
+.dv-demo-accounts b{font:11px 'IBM Plex Mono',monospace;color:#8f908f;letter-spacing:.11em}
+.dv-demo-accounts button{text-align:left;padding:7px 0;background:none;color:#d7d1c6;border:0;text-decoration:underline;text-underline-offset:4px;font-size:12px}
+.dv-error{border:1px solid rgba(255,140,110,.4);background:rgba(144,66,55,.16);color:#ffc7ba;padding:14px 18px;font-size:13px;border-radius:4px}
+.dv-footnote{font-size:12px;line-height:1.6;color:#989b9d}
+.dv-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--border);padding:24px clamp(20px,5vw,80px);font-size:11px;color:#8c8d8e}
+.dv-dashboard{max-width:1490px;margin:0 auto;padding:48px clamp(20px,5vw,72px) 85px}
+.dv-dash-intro{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:32px}
+.dv-dash-intro h1{font-size:clamp(32px,3.8vw,59px);letter-spacing:-.065em;font-weight:550;margin:12px 0}
+.dv-dash-intro p:last-child{color:#a7a5a1}
+.dv-user-circle{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(232,224,212,.43);border-radius:50%;font-size:25px}
+.dv-tabs{display:flex;flex-wrap:wrap;gap:26px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.dv-tabs button{border:0;background:transparent;color:#8f9499;padding:16px 3px;border-bottom:2px solid transparent;font-size:14px}
+.dv-tabs button.active{border-bottom-color:#e4d7c6;color:#f5eee4}
+.dv-section{padding:clamp(22px,3vw,40px);margin-bottom:22px}
+.dv-section-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.dv-section-head h2{margin-bottom:0}
+.dv-table-wrapper{overflow:auto;max-height:640px}
+.dv-page table{width:100%;border-collapse:collapse;min-width:740px;font-size:13px}
+.dv-page th{text-align:left;padding:16px 12px;color:#989995;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.dv-page td{padding:16px 12px;border-top:1px solid rgba(224,225,222,.10);color:#e9e5e0;white-space:nowrap}
+.dv-page td small{display:block;color:#9da1a1;margin-top:8px;font-size:10px}
+.dv-page td small .dv-small-dot{display:inline-block;width:11px;height:11px;border:1px solid #ddd;border-radius:50%;margin-right:5px}
+.dv-page td select{font-size:11px;min-width:150px;padding:9px;min-height:38px}
+.dv-status{font-size:11px;padding:8px 11px;border-radius:3px;background:#30343b;color:#e0e0df}
+.status-done{background:#243e34;color:#b2e3c9}.status-cancelled{background:#442b2d;color:#ffb6b9}.status-in_progress{background:#4b402a;color:#ffdd9e}
+.dv-empty{padding:45px 0;color:#949b9c;text-align:center}
+.dv-booking-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.65fr);gap:24px}
+.dv-form{display:grid;gap:25px;align-content:start}
+.dv-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dv-receipt{align-self:start;display:flex;flex-direction:column;gap:17px;position:sticky;top:15px}
+.dv-receipt h3{font-size:28px;letter-spacing:-.05em;font-weight:600;margin:0}
+.dv-receipt>span{font-size:13px;color:#c4c0b9}
+.dv-color-preview{height:145px;border-radius:3px;border:1px solid rgba(255,255,255,.16);box-shadow:inset 30px 0 65px rgba(0,0,0,.22),inset -70px 0 50px rgba(255,255,255,.22)}
+.dv-price-label{font-size:13px;color:#aaa9a7}.dv-receipt>strong{font-size:35px;font-weight:550;letter-spacing:-.055em}
+.dv-receipt>p{font-size:12px;color:#aaa9a7;line-height:1.8}
+.dv-analytics-note{background:#33302b;border:1px solid #706351;color:#e6d3b6;padding:14px 18px;border-radius:4px;margin-bottom:24px;font:12px 'IBM Plex Mono',monospace;line-height:1.6}
+.dv-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.dv-stat{display:flex;flex-direction:column;gap:17px;padding:27px 24px;background:rgba(29,32,36,.92);border:1px solid var(--border);border-radius:6px;min-width:0}
+.dv-stat span{font-size:12px;color:#b8b4ac}.dv-stat b{font-size:clamp(20px,2.3vw,36px);letter-spacing:-.055em;font-weight:580;overflow-wrap:anywhere}.dv-stat small{color:#8e9497;font-size:11px}
+.dv-switch{display:flex;background:#13171b;border:1px solid var(--border);border-radius:5px;padding:4px;gap:2px}
+.dv-switch button{padding:9px 14px;border:0;background:transparent;color:#a6a7a4;font-size:12px}.dv-switch button.active{background:#e2d9cb;color:#17191a;border-radius:3px}
+.dv-trend{width:100%;overflow:hidden}.dv-trend svg{width:100%;height:auto;max-height:280px}
+.dv-analytics-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dv-bars{display:grid;gap:15px;margin-top:18px}.dv-bar-row{display:grid;grid-template-columns:minmax(85px,1fr) 2fr 37px;gap:10px;align-items:center;font-size:12px}
+.dv-bar-row>span{color:#b4b1a9;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.dv-bar-row>b{font-size:12px;font-weight:500;color:#eae5da;text-align:right}.dv-bar-track,.dv-risk-track{background:#3a3f45;height:8px;border-radius:20px;overflow:hidden}.dv-bar-track>div,.dv-risk-track>i{display:block;height:100%;border-radius:20px;transition:width .3s}
+.dv-analytics-cols hr{border:0;border-top:1px solid var(--border);margin:27px 0}.dv-muted{color:#8a8e90;font-size:12px}
+.dv-ml>p{font-size:13px;color:#aeb0b1;line-height:1.8}.dv-ml-pill{border:1px solid #a9a08e;color:#bfb29a;font:10px 'IBM Plex Mono',monospace;padding:10px 13px;border-radius:3px}
+.dv-ml-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.dv-ml-kpis .dv-stat{padding:20px}.dv-ml-kpis .dv-stat b{font-size:28px}
+.dv-ml-results{margin-top:35px}.dv-ml-results h3{font-size:20px;font-weight:570;margin-bottom:20px}
+.dv-risk-row{display:grid;grid-template-columns:1.3fr 2fr 55px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}
+.dv-risk-row span small{display:block;color:#868b8f;margin-top:4px}.dv-risk-track i{background:linear-gradient(90deg,#d9bd8f,#cb7d6a)}.dv-risk-row b{font-size:12px;text-align:right}
+.dv-ml-warning{border:1px solid rgba(198,166,128,.36);background:rgba(198,166,128,.08);font-size:12px;line-height:1.7;color:#e1c4a0;padding:16px;margin-top:26px}
+@media(max-width:1050px){.dv-auth{grid-template-columns:1fr}.dv-auth-image{min-height:370px}.dv-stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.dv-header{height:72px}.dv-topnav{display:none}.dv-booking-layout,.dv-analytics-cols{grid-template-columns:1fr}.dv-ml-kpis{grid-template-columns:1fr 1fr}.dv-receipt{position:static}.dv-two-fields{grid-template-columns:1fr}.dv-dash-intro .dv-user-circle{display:none}}
+@media(max-width:520px){.dv-dashboard{padding:28px 16px 60px}.dv-auth{padding:18px}.dv-auth-image{min-height:320px;padding:28px}.dv-auth-image h1{font-size:38px}.dv-stat-grid{grid-template-columns:1fr 1fr;gap:8px}.dv-stat{padding:18px 14px}.dv-stat b{font-size:20px}.dv-tabs{gap:12px}.dv-tabs button{font-size:12px}.dv-footer{flex-direction:column}.dv-ml-kpis{grid-template-columns:1fr}}
+
+.dv-client-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 25px}.dv-client-stat-grid .dv-stat{padding:18px 22px}.dv-client-stat-grid .dv-stat b{font-size:clamp(20px,2vw,29px)}@media(max-width:650px){.dv-client-stat-grid{grid-template-columns:1fr}}
+
+/* Client checkout */
+.dv-pay-button,.dv-payment-actions button{background:#e5d7c3;border:0;border-radius:8px;color:#18202a;cursor:pointer;padding:9px 13px;font:inherit;font-weight:650;white-space:nowrap}
+.dv-pay-button:disabled,.dv-payment-actions button:disabled{opacity:.5;cursor:wait}
+.dv-payment-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dv-payment-notice{margin:12px 0;padding:14px 18px;border:1px solid rgba(195,181,160,.45);border-radius:8px;background:rgba(195,181,160,.09);color:#e8dfd0}
+.dv-paid{color:#b4d8c6;font-weight:650;white-space:nowrap}
+
+/* v0.6.1 – payment center, mobile-first cards */
+.dv-pay-center{min-width:0}
+.dv-pay-intro{max-width:760px;color:#b9b6b0;font-size:14px;line-height:1.75;margin:0 0 23px}
+.dv-pay-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.dv-pay-metrics .dv-stat{padding:18px 20px}
+.dv-pay-metrics .dv-stat b{font-size:clamp(23px,2.4vw,32px)}
+.dv-pay-help{border-left:3px solid #d5c4aa;background:rgba(222,208,186,.07);padding:17px 19px;margin:0 0 24px;color:#e5d7c2;font-size:13px;line-height:1.8}
+.dv-pay-empty{display:flex;flex-direction:column;align-items:flex-start;padding:34px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;gap:12px}
+.dv-pay-empty h3{margin:0;font-size:21px;font-weight:580}
+.dv-pay-empty p{margin:0 0 8px;max-width:560px;color:#b9b8b2;font-size:13px;line-height:1.8}
+.dv-pay-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.dv-pay-order{border:1px solid rgba(232,224,212,.18);background:#15181d;border-radius:8px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.dv-pay-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.dv-pay-order-head h3{font-size:24px;font-weight:580;letter-spacing:-.04em;margin:8px 0}
+.dv-pay-order-head p{font-size:12px;color:#aaa9a5;margin:0;line-height:1.6}
+.dv-pay-order-amount{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;gap:12px}
+.dv-pay-order-amount>div{display:flex;flex-direction:column;gap:10px}
+.dv-pay-order-amount small{color:#999fa3;font-size:11px}
+.dv-pay-order-amount strong{font-size:clamp(17px,2vw,24px);font-weight:560;letter-spacing:-.03em}
+.dv-pay-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dv-pay-actions p{margin:0;color:#bcb9b2;font-size:12px;line-height:1.7}
+.dv-pay-actions button{white-space:normal;text-align:center;min-height:44px}
+.dv-pay-await{font-size:12px;line-height:1.7;color:#b8aa96}
+.dv-pay-success{color:#b4d8c6;font-weight:650;font-size:13px;line-height:1.6}
+@media(max-width:1000px){.dv-pay-list{grid-template-columns:1fr}}
+@media(max-width:680px){.dv-pay-metrics{grid-template-columns:1fr 1fr}.dv-pay-metrics>.dv-stat:first-child{grid-column:span 2}.dv-pay-order{padding:17px}.dv-pay-order-head h3{font-size:20px}.dv-pay-order-amount strong{font-size:19px}}
+@media(max-width:400px){.dv-pay-metrics{grid-template-columns:1fr}.dv-pay-metrics>.dv-stat:first-child{grid-column:auto}.dv-pay-order-amount{grid-template-columns:1fr}.dv-pay-order-head{flex-wrap:wrap}}
